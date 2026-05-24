@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comments &amp; Delimiters - PL/SQL Documentation</title>
+    <meta name="description" content="Learn about Comments &amp; Delimiters in PL/SQL with examples, syntax, and interview questions.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.css" rel="stylesheet">
+    <link href="../../css/style.css" rel="stylesheet">
+    <link href="../../css/prism-theme.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>tailwind.config={darkMode:'class'}</script>
+    <script src="../../js/theme.js"></script>
+</head>
+<body class="bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-gray-100 transition-colors duration-300">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-gray-900/80 border-b border-gray-200 dark:border-gray-800">
+        <div class="max-w-screen-2xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <button id="sidebar-toggle" class="lg:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+                <a href="../../index.html" class="flex items-center gap-2">
+                    <div class="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-sm">PL</span>
+                    </div>
+                    <span class="font-bold text-lg hidden sm:block">PL/SQL <span class="text-blue-500">Docs</span></span>
+                </a>
+            </div>
+            <div class="flex items-center gap-2 sm:gap-4">
+                <a href="../../index.html" class="hidden md:block text-sm font-medium hover:text-blue-500 transition-colors">Home</a>
+                <a href="../../about.html" class="hidden md:block text-sm font-medium hover:text-blue-500 transition-colors">About</a>
+                <a href="../../contact.php" class="hidden md:block text-sm font-medium hover:text-blue-500 transition-colors">Contact</a>
+                <button onclick="toggleTheme()" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                    <svg class="w-5 h-5 theme-icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                    <svg class="w-5 h-5 theme-icon-sun hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div id="sidebar-overlay"></div>
+
+    <div class="flex pt-16">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-800 p-4">
+            <!-- Search -->
+            <div class="mb-4 relative">
+                <div class="relative">
+                    <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    <input id="search-input" type="text" placeholder="Search topics..." class="w-full pl-10 pr-4 py-2 text-sm rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <div id="search-results" class="hidden absolute left-0 right-0 mt-1 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg z-10"></div>
+            </div>
+
+            <nav class="space-y-1">
+                <div class="sidebar-category">
+                    <div class="category-header flex items-center justify-between px-3 py-2 text-sm font-semibold text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">
+                        <span>Introduction</span>
+                        <svg class="chevron w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </div>
+                    <div class="category-items">
+                        <a href="../../pages/introduction/what-is-plsql.html" class="sidebar-link text-gray-600 dark:text-gray-400">What is PL/SQL</a>
+                        <a href="../../pages/introduction/plsql-architecture.html" class="sidebar-link text-gray-600 dark:text-gray-400">PL/SQL Architecture</a>
+                        <a href="../../pages/introduction/pluggable-database.html" class="sidebar-link text-gray-600 dark:text-gray-400">Pluggable Database</a>
+                        <a href="../../pages/introduction/hr-schema.html" class="sidebar-link text-gray-600 dark:text-gray-400">HR Schema</a>
+                    </div>
+                </div>
+                <div class="sidebar-category">
+                    <div class="category-header flex items-center justify-between px-3 py-2 text-sm font-semibold text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">
+                        <span>Fundamentals</span>
+                        <svg class="chevron w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </div>
+                    <div class="category-items">
+                        <a href="../../pages/fundamentals/anonymous-blocks.html" class="sidebar-link text-gray-600 dark:text-gray-400">Anonymous Blocks</a>
+                        <a href="../../pages/fundamentals/variables.html" class="sidebar-link text-gray-600 dark:text-gray-400">Variables</a>
+                        <a href="../../pages/fundamentals/data-types.html" class="sidebar-link text-gray-600 dark:text-gray-400">Data Types</a>
+                        <a href="../../pages/fundamentals/type-attribute.html" class="sidebar-link text-gray-600 dark:text-gray-400">%TYPE Attribute</a>
+                        <a href="../../pages/fundamentals/comments-delimiters.html" class="sidebar-link text-gray-600 dark:text-gray-400">Comments &amp; Delimiters</a>
+                        <a href="../../pages/fundamentals/variable-scope.html" class="sidebar-link text-gray-600 dark:text-gray-400">Variable Scope</a>
+                        <a href="../../pages/fundamentals/bind-variables.html" class="sidebar-link text-gray-600 dark:text-gray-400">Bind Variables</a>
+                    </div>
+                </div>
+                <div class="sidebar-category">
+                    <div class="category-header flex items-center justify-between px-3 py-2 text-sm font-semibold text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">
+                        <span>Control Structures</span>
+                        <svg class="chevron w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </div>
+                    <div class="category-items">
+                        <a href="../../pages/control-structures/if-statements.html" class="sidebar-link text-gray-600 dark:text-gray-400">IF Statements</a>
+                        <a href="../../pages/control-structures/nested-if.html" class="sidebar-link text-gray-600 dark:text-gray-400">Nested IF</a>
+                        <a href="../../pages/control-structures/case-expression.html" class="sidebar-link text-gray-600 dark:text-gray-400">CASE Expression</a>
+                        <a href="../../pages/control-structures/loops.html" class="sidebar-link text-gray-600 dark:text-gray-400">Loops</a>
+                        <a href="../../pages/control-structures/while-loop.html" class="sidebar-link text-gray-600 dark:text-gray-400">WHILE Loop</a>
+                        <a href="../../pages/control-structures/for-loop.html" class="sidebar-link text-gray-600 dark:text-gray-400">FOR Loop</a>
+                        <a href="../../pages/control-structures/nested-loops.html" class="sidebar-link text-gray-600 dark:text-gray-400">Nested Loops</a>
+                        <a href="../../pages/control-structures/continue-statement.html" class="sidebar-link text-gray-600 dark:text-gray-400">CONTINUE Statement</a>
+                        <a href="../../pages/control-structures/goto-statement.html" class="sidebar-link text-gray-600 dark:text-gray-400">GOTO Statement</a>
+                    </div>
+                </div>
+                <div class="sidebar-category">
+                    <div class="category-header flex items-center justify-between px-3 py-2 text-sm font-semibold text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">
+                        <span>SQL in PL/SQL</span>
+                        <svg class="chevron w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </div>
+                    <div class="category-items">
+                        <a href="../../pages/sql-in-plsql/select-into.html" class="sidebar-link text-gray-600 dark:text-gray-400">SELECT INTO</a>
+                        <a href="../../pages/sql-in-plsql/dml-operations.html" class="sidebar-link text-gray-600 dark:text-gray-400">DML Operations</a>
+                        <a href="../../pages/sql-in-plsql/sequences.html" class="sidebar-link text-gray-600 dark:text-gray-400">Sequences</a>
+                    </div>
+                </div>
+                <div class="sidebar-category">
+                    <div class="category-header flex items-center justify-between px-3 py-2 text-sm font-semibold text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">
+                        <span>Composite Data Types</span>
+                        <svg class="chevron w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </div>
+                    <div class="category-items">
+                        <a href="../../pages/composite-data-types/records.html" class="sidebar-link text-gray-600 dark:text-gray-400">Records</a>
+                        <a href="../../pages/composite-data-types/collections.html" class="sidebar-link text-gray-600 dark:text-gray-400">Collections</a>
+                        <a href="../../pages/composite-data-types/varrays.html" class="sidebar-link text-gray-600 dark:text-gray-400">VARRAYs</a>
+                        <a href="../../pages/composite-data-types/nested-tables.html" class="sidebar-link text-gray-600 dark:text-gray-400">Nested Tables</a>
+                        <a href="../../pages/composite-data-types/associative-arrays.html" class="sidebar-link text-gray-600 dark:text-gray-400">Associative Arrays</a>
+                    </div>
+                </div>
+                <div class="sidebar-category">
+                    <div class="category-header flex items-center justify-between px-3 py-2 text-sm font-semibold text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">
+                        <span>Cursors</span>
+                        <svg class="chevron w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </div>
+                    <div class="category-items">
+                        <a href="../../pages/cursors/explicit-cursors.html" class="sidebar-link text-gray-600 dark:text-gray-400">Explicit Cursors</a>
+                        <a href="../../pages/cursors/parameterized-cursors.html" class="sidebar-link text-gray-600 dark:text-gray-400">Parameterized Cursors</a>
+                        <a href="../../pages/cursors/cursor-attributes.html" class="sidebar-link text-gray-600 dark:text-gray-400">Cursor Attributes</a>
+                        <a href="../../pages/cursors/for-update.html" class="sidebar-link text-gray-600 dark:text-gray-400">FOR UPDATE</a>
+                        <a href="../../pages/cursors/where-current-of.html" class="sidebar-link text-gray-600 dark:text-gray-400">WHERE CURRENT OF</a>
+                        <a href="../../pages/cursors/ref-cursors.html" class="sidebar-link text-gray-600 dark:text-gray-400">REF Cursors</a>
+                    </div>
+                </div>
+                <div class="sidebar-category">
+                    <div class="category-header flex items-center justify-between px-3 py-2 text-sm font-semibold text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">
+                        <span>Exceptions</span>
+                        <svg class="chevron w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </div>
+                    <div class="category-items">
+                        <a href="../../pages/exceptions/predefined-exceptions.html" class="sidebar-link text-gray-600 dark:text-gray-400">Predefined Exceptions</a>
+                        <a href="../../pages/exceptions/user-defined-exceptions.html" class="sidebar-link text-gray-600 dark:text-gray-400">User-Defined Exceptions</a>
+                        <a href="../../pages/exceptions/raise-application-error.html" class="sidebar-link text-gray-600 dark:text-gray-400">RAISE_APPLICATION_ERROR</a>
+                    </div>
+                </div>
+                <div class="sidebar-category">
+                    <div class="category-header flex items-center justify-between px-3 py-2 text-sm font-semibold text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">
+                        <span>Procedures &amp; Functions</span>
+                        <svg class="chevron w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </div>
+                    <div class="category-items">
+                        <a href="../../pages/procedures-functions/stored-procedures.html" class="sidebar-link text-gray-600 dark:text-gray-400">Stored Procedures</a>
+                        <a href="../../pages/procedures-functions/functions.html" class="sidebar-link text-gray-600 dark:text-gray-400">Functions</a>
+                        <a href="../../pages/procedures-functions/in-out-parameters.html" class="sidebar-link text-gray-600 dark:text-gray-400">IN/OUT Parameters</a>
+                        <a href="../../pages/procedures-functions/overloading.html" class="sidebar-link text-gray-600 dark:text-gray-400">Overloading</a>
+                        <a href="../../pages/procedures-functions/local-subprograms.html" class="sidebar-link text-gray-600 dark:text-gray-400">Local Subprograms</a>
+                        <a href="../../pages/procedures-functions/pipelined-functions.html" class="sidebar-link text-gray-600 dark:text-gray-400">Pipelined Functions</a>
+                    </div>
+                </div>
+                <div class="sidebar-category">
+                    <div class="category-header flex items-center justify-between px-3 py-2 text-sm font-semibold text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">
+                        <span>Packages</span>
+                        <svg class="chevron w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </div>
+                    <div class="category-items">
+                        <a href="../../pages/packages/package-specification.html" class="sidebar-link text-gray-600 dark:text-gray-400">Package Specification</a>
+                        <a href="../../pages/packages/package-body.html" class="sidebar-link text-gray-600 dark:text-gray-400">Package Body</a>
+                        <a href="../../pages/packages/package-state.html" class="sidebar-link text-gray-600 dark:text-gray-400">Package State</a>
+                        <a href="../../pages/packages/forward-declaration.html" class="sidebar-link text-gray-600 dark:text-gray-400">Forward Declaration</a>
+                    </div>
+                </div>
+                <div class="sidebar-category">
+                    <div class="category-header flex items-center justify-between px-3 py-2 text-sm font-semibold text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">
+                        <span>Triggers</span>
+                        <svg class="chevron w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </div>
+                    <div class="category-items">
+                        <a href="../../pages/triggers/dml-triggers.html" class="sidebar-link text-gray-600 dark:text-gray-400">DML Triggers</a>
+                        <a href="../../pages/triggers/before-after-triggers.html" class="sidebar-link text-gray-600 dark:text-gray-400">BEFORE/AFTER Triggers</a>
+                        <a href="../../pages/triggers/statement-row-triggers.html" class="sidebar-link text-gray-600 dark:text-gray-400">Statement/Row Triggers</a>
+                        <a href="../../pages/triggers/new-old.html" class="sidebar-link text-gray-600 dark:text-gray-400">:NEW and :OLD</a>
+                        <a href="../../pages/triggers/instead-of-triggers.html" class="sidebar-link text-gray-600 dark:text-gray-400">INSTEAD OF Triggers</a>
+                        <a href="../../pages/triggers/compound-triggers.html" class="sidebar-link text-gray-600 dark:text-gray-400">Compound Triggers</a>
+                        <a href="../../pages/triggers/mutating-table-errors.html" class="sidebar-link text-gray-600 dark:text-gray-400">Mutating Table Errors</a>
+                    </div>
+                </div>
+                <div class="sidebar-category">
+                    <div class="category-header flex items-center justify-between px-3 py-2 text-sm font-semibold text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">
+                        <span>Dynamic SQL</span>
+                        <svg class="chevron w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </div>
+                    <div class="category-items">
+                        <a href="../../pages/dynamic-sql/execute-immediate.html" class="sidebar-link text-gray-600 dark:text-gray-400">EXECUTE IMMEDIATE</a>
+                        <a href="../../pages/dynamic-sql/dynamic-plsql.html" class="sidebar-link text-gray-600 dark:text-gray-400">Dynamic PL/SQL</a>
+                        <a href="../../pages/dynamic-sql/dbms-sql.html" class="sidebar-link text-gray-600 dark:text-gray-400">DBMS_SQL</a>
+                    </div>
+                </div>
+                <div class="sidebar-category">
+                    <div class="category-header flex items-center justify-between px-3 py-2 text-sm font-semibold text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">
+                        <span>Oracle Packages</span>
+                        <svg class="chevron w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </div>
+                    <div class="category-items">
+                        <a href="../../pages/oracle-packages/dbms-output.html" class="sidebar-link text-gray-600 dark:text-gray-400">DBMS_OUTPUT</a>
+                        <a href="../../pages/oracle-packages/utl-file.html" class="sidebar-link text-gray-600 dark:text-gray-400">UTL_FILE</a>
+                        <a href="../../pages/oracle-packages/utl-mail.html" class="sidebar-link text-gray-600 dark:text-gray-400">UTL_MAIL</a>
+                    </div>
+                </div>
+                <div class="sidebar-category">
+                    <div class="category-header flex items-center justify-between px-3 py-2 text-sm font-semibold text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">
+                        <span>Security</span>
+                        <svg class="chevron w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </div>
+                    <div class="category-items">
+                        <a href="../../pages/security/definer-rights.html" class="sidebar-link text-gray-600 dark:text-gray-400">Definer Rights</a>
+                        <a href="../../pages/security/invoker-rights.html" class="sidebar-link text-gray-600 dark:text-gray-400">Invoker Rights</a>
+                    </div>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 min-w-0">
+            <div id="main-content" class="mx-auto px-4 sm:px-6 lg:px-8 py-8 content-area animate-fade-in">
+                <!-- Breadcrumb -->
+                <nav class="breadcrumb flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 mb-6">
+                    <a href="../../index.html" class="hover:text-blue-500">Home</a>
+                    <span>/</span>
+                    <span>Fundamentals</span>
+                    <span>/</span>
+                    <span class="text-gray-900 dark:text-gray-100 font-medium">Comments &amp; Delimiters</span>
+                </nav>
+
+                <!-- Title -->
+                <h1 class="gradient-text">Comments &amp; Delimiters</h1>
+
+                <!-- Content -->
+                <p>Comments in PL/SQL are used to document code and make it more readable. PL/SQL supports two types of comments. Delimiters are special characters or combinations that have specific meaning in PL/SQL.</p>
+
+<h2>Types of Comments</h2>
+<ul>
+    <li><strong>Single-line comments:</strong> Start with -- (two hyphens) and extend to the end of the line</li>
+    <li><strong>Multi-line comments:</strong> Enclosed between /* and */ and can span multiple lines</li>
+</ul>
+
+<h2>Common Delimiters</h2>
+<ul>
+    <li><strong>;</strong> Statement terminator</li>
+    <li><strong>:=</strong> Assignment operator</li>
+    <li><strong>=></strong> Association operator (named notation)</li>
+    <li><strong>..</strong> Range operator</li>
+    <li><strong>||</strong> String concatenation operator</li>
+    <li><strong><<label>></strong> Label delimiter</li>
+    <li><strong>%</strong> Attribute indicator (%TYPE, %ROWTYPE)</li>
+    <li><strong>/</strong> Block terminator (in SQL*Plus)</li>
+</ul>
+
+                <!-- Syntax / Code Example -->
+                <h2>Example</h2>
+                <div class="code-block-wrapper">
+                    <div class="code-block-header bg-gray-800 text-gray-300">
+                        <span>SQL / PL/SQL</span>
+                        <button class="copy-btn bg-gray-700 text-gray-300 hover:bg-gray-600">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                            Copy
+                        </button>
+                    </div>
+                    <pre class="line-numbers"><code class="language-sql">DECLARE
+    -- This is a single-line comment
+    v_name VARCHAR2(50) := 'PL/SQL';  -- Inline comment
+
+    /*
+     * This is a multi-line comment
+     * explaining the purpose of the block.
+     * It can span multiple lines.
+     */
+    v_version NUMBER := 12;
+
+    -- Common delimiters demonstration
+    v_result VARCHAR2(200);
+BEGIN
+    -- Assignment operator :=
+    v_result := v_name || ' version ' || v_version;
+
+    -- String concatenation with ||
+    DBMS_OUTPUT.PUT_LINE('Result: ' || v_result);
+
+    -- Range operator .. in FOR loop
+    FOR i IN 1..3 LOOP
+        DBMS_OUTPUT.PUT_LINE('Iteration: ' || i);
+    END LOOP;
+
+    /* Named notation with => operator */
+    DBMS_OUTPUT.PUT_LINE(
+        item => 'Using named notation!'
+    );
+END;
+/</code></pre>
+                </div>
+
+                <!-- Output -->
+                <h2>Output</h2>
+                <div class="output-block bg-gray-900 text-green-400 border border-gray-700">Result: PL/SQL version 12
+Iteration: 1
+Iteration: 2
+Iteration: 3
+Using named notation!
+
+PL/SQL procedure successfully completed.</div>
+
+                <!-- Notes -->
+                <h2>Important Notes</h2>
+                <div class="note-box info bg-blue-50 dark:bg-blue-900/20">
+                    <ul class="list-disc list-inside space-y-1 text-sm">
+                        <li>Use single-line comments (--) for brief notes and multi-line comments (/* */) for longer descriptions.</li>
+                        <li>Multi-line comments cannot be nested in PL/SQL.</li>
+                        <li>The forward slash (/) on a new line is required to execute a PL/SQL block in SQL*Plus.</li>
+                    </ul>
+                </div>
+
+                <!-- Interview Questions -->
+                <h2>Interview Questions</h2>
+                <div class="space-y-3">
+
+                    <div class="interview-card bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 shadow-sm">
+                        <h4 class="font-semibold text-blue-600 dark:text-blue-400 mb-2">Q: What are the two types of comments in PL/SQL?</h4>
+                        <p class="text-sm text-gray-700 dark:text-gray-300">A: Single-line comments (starting with --) and multi-line comments (enclosed in /* */). Single-line comments extend to end of line; multi-line can span multiple lines.</p>
+                    </div>
+                    <div class="interview-card bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 shadow-sm">
+                        <h4 class="font-semibold text-blue-600 dark:text-blue-400 mb-2">Q: What is the := operator?</h4>
+                        <p class="text-sm text-gray-700 dark:text-gray-300">A: The := operator is the assignment operator in PL/SQL. It assigns the value on the right to the variable on the left. Example: v_name := 'John';</p>
+                    </div>
+                    <div class="interview-card bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 shadow-sm">
+                        <h4 class="font-semibold text-blue-600 dark:text-blue-400 mb-2">Q: What does the || operator do?</h4>
+                        <p class="text-sm text-gray-700 dark:text-gray-300">A: The || operator is the string concatenation operator. It joins two strings together. Example: 'Hello' || ' ' || 'World' produces 'Hello World'.</p>
+                    </div>
+                </div>
+
+                <!-- Prev/Next Navigation -->
+                <div class="nav-buttons flex flex-col sm:flex-row gap-4 mt-12">
+                    <a href="type-attribute.html" class="nav-card border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:shadow-lg">
+                            <span class="text-sm text-gray-500 dark:text-gray-400">Previous</span>
+                            <span class="font-semibold text-blue-600 dark:text-blue-400">&larr; %TYPE Attribute</span>
+                        </a>
+                    <a href="variable-scope.html" class="nav-card border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:shadow-lg text-right">
+                            <span class="text-sm text-gray-500 dark:text-gray-400">Next</span>
+                            <span class="font-semibold text-blue-600 dark:text-blue-400">Variable Scope &rarr;</span>
+                        </a>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer class="bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800 mt-12">
+                <div class="max-w-6xl mx-auto px-6 py-12">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div>
+                            <div class="flex items-center gap-2 mb-4">
+                                <div class="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+                                    <span class="text-white font-bold text-sm">PL</span>
+                                </div>
+                                <span class="font-bold text-lg">PL/SQL Docs</span>
+                            </div>
+                            <p class="text-sm text-gray-600 dark:text-gray-400">A comprehensive guide to Oracle PL/SQL programming.</p>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-4">Quick Links</h4>
+                            <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+                                <li><a href="../../index.html" class="hover:text-blue-500">Home</a></li>
+                                <li><a href="../../about.html" class="hover:text-blue-500">About</a></li>
+                                <li><a href="../../contact.php" class="hover:text-blue-500">Contact</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-4">Connect</h4>
+                            <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+                                <li><a href="https://linkedin.com/in/abhay-kumar" target="_blank" rel="noopener noreferrer" class="hover:text-blue-500">LinkedIn</a></li>
+                                <li><a href="https://abhay.bcsicorp.in/" target="_blank" rel="noopener noreferrer" class="hover:text-blue-500">Portfolio</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="border-t border-gray-200 dark:border-gray-800 mt-8 pt-8 text-center text-sm text-gray-500 dark:text-gray-400">
+                        <p>&copy; 2025 PL/SQL Documentation. Built with HTML + TailwindCSS + PrismJS</p>
+                    </div>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+    <script src="../../js/script.js"></script>
+</body>
+</html>
